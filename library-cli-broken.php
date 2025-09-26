@@ -15,6 +15,12 @@ $books = [
     ]
 ];
 
+function showAllBooks(&$books) {
+    foreach ($books as $id => $book) {
+        displayBook($id, $book);
+    }
+}
+
 function addBook(&$books) {
     $title = readline("Enter title: ");
     $author = readline("Enter author: ");
@@ -32,7 +38,6 @@ function displayBook($id, $book) {
 
 
 echo "\n\nWelcome to the Library\n";
-$continue == true;
 do {
     echo "\n\n";
     echo "1 - show all books\n";
@@ -43,10 +48,7 @@ do {
     $choice = readline();
     switch ($choice) {
         case 1:
-            foreach ($books as $id => $book) {
-                displayBook($id, $book);
-            }
-
+           showAllBooks($books);
             break;
         case 2:
             $id = readline("Enter book id: ");
@@ -61,13 +63,13 @@ do {
             break;
         case 5:
             echo "Goodbye!\n";
-            $continue = false;
+            false;
             break;
         case 13:
-            print_r($books); // hidden option to see full $books content
+            print_r($books);
             break;
         default:
             echo "Invalid choice\n";
     };
 
-} while ($continue == true);
+} while (true);
