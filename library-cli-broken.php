@@ -40,6 +40,17 @@ function displayBook($id, $book) {
     echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. "// Status: ". $book['status'] . "\n\n";
 }
 
+function setStatus($id, $book){
+     $newstatus = readline("Set status(available/not available): ");
+     if ($newstatus == 'available' or "not available") {
+        $books[] = ['status' => $newstatus];
+        echo("set");
+     }
+     else{
+        echo "please enter a valid status";
+     }
+}
+
 
 
 echo "\n\nWelcome to the Library\n";
@@ -49,7 +60,8 @@ do {
     echo "2 - show a book\n";
     echo "3 - add a book\n";
     echo "4 - delete a book\n";
-    echo "5 - quit\n\n";
+    echo "5 - set status\n";
+    echo "6 - quit\n\n";
     $choice = readline();
     switch ($choice) {
         case 1:
@@ -74,6 +86,10 @@ do {
             echo("!--- Book deleted ---! \n");
             break;
         case 5:
+            $id = readline("Enter book id: ");
+            setStatus($id, $books[$id]);
+            break;
+        case 6:
             echo "Goodbye!\n";
             exit;
         case 13:
