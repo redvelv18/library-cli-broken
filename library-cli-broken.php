@@ -23,15 +23,16 @@ class Books{
     public $author;
     public $status = "available";
 
-    public function setTitle(){
+
+    public function __construct(){
          $this->title = $title;
+         $this->author = $author;
     }
-    public function setAuthor(){
-        $this->author = $author;
-    }
+
     public function setStatus(){
         $this->status = $status;
     }
+    
 }
 
 
