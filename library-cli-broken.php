@@ -37,6 +37,7 @@ function displayBook($id, $book) {
 }
 
 
+
 echo "\n\nWelcome to the Library\n";
 do {
     echo "\n\n";
@@ -49,22 +50,28 @@ do {
     switch ($choice) {
         case 1:
            showAllBooks($books);
+
+           echo("!--- All books shown ---! \n");
             break;
         case 2:
             $id = readline("Enter book id: ");
             displayBook($id, $books[$id]);
-
+            
+            echo("!--- Book shown ---! \n");
             break;
         case 3:
             addBook($books);
+
+            echo("!--- New book added ---! \n");
             break;
         case 4:
             deleteBook($books);
+
+            echo("!--- Book deleted ---! \n");
             break;
         case 5:
             echo "Goodbye!\n";
-            false;
-            break;
+            exit;
         case 13:
             print_r($books);
             break;
