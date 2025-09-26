@@ -18,6 +18,23 @@ $books = [
     ]
 ];
 
+class Books{
+    public $title;
+    public $author;
+    public $status = "available";
+
+    public function setTitle(){
+         $this->title = $title;
+    }
+    public function setAuthor(){
+        $this->author = $author;
+    }
+    public function setStatus(){
+        $this->status = $status;
+    }
+}
+
+
 function showAllBooks(&$books) {
     foreach ($books as $id => $book) {
         displayBook($id, $book);
@@ -40,17 +57,20 @@ function displayBook($id, $book) {
     echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. "// Status: ". $book['status'] . "\n\n";
 }
 
-function setStatus($id, $book){
+function setStatus($id, &$books){
      $newstatus = readline("Set status(available/not available): ");
-     if ($newstatus == 'available' or "not available") {
-        $books[] = ['status' => $newstatus];
-        echo("set");
+     if ($newstatus == 'available'){
+        ($books['status'] = $newstatus);
+         echo("!--- Status set ---! \n");
+     }
+     elseif ($newstatus == "not available"){
+         ($books['status'] = $newstatus);
+          echo("!--- Status set ---! \n");
      }
      else{
-        echo "please enter a valid status";
+        echo ("!--- Please set a VALID status ---!\n");
      }
 }
-
 
 
 echo "\n\nWelcome to the Library\n";
