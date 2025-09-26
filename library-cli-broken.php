@@ -2,27 +2,28 @@
 
 $books = [
     1 => [
-        'title' => 'The Great Gatsby'
+        'title' => 'The Great Gatsby',
         'author' => 'F. Scott Fitzgerald'
-    ]
+    ],
     2 => [
-        'title' => '1984'
+        'title' => '1984',
         'author' => 'George Orwell'
-    ]
+    ],
     3 => [
-        'title' => 'Pride and Prejudice'
+        'title' => 'Pride and Prejudice',
         'author' => 'Jane Austen'
     ]
 ];
 
 function addBook(&$books) {
     $title = readline("Enter title: ");
+    $author = readline("Enter author: ");
     $books[] = ['title' => $title, 'author' => $author];
 }
 
-function deleteBook() {
+function deleteBook(&$books) {
     $id = readline("Enter book ID you want to delete: ");
-    unset($bookList[$id]);
+    unset($books[$id]);
 }
 
 function displayBook($id, $book) {
@@ -31,7 +32,7 @@ function displayBook($id, $book) {
 
 
 echo "\n\nWelcome to the Library\n";
-
+$continue == true;
 do {
     echo "\n\n";
     echo "1 - show all books\n";
@@ -40,7 +41,6 @@ do {
     echo "4 - delete a book\n";
     echo "5 - quit\n\n";
     $choice = readline();
-
     switch ($choice) {
         case 1:
             foreach ($books as $id => $book) {
